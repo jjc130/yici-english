@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>衣词记 · 红米原生音频测试</title>
+<style>
+body{font-family:system-ui,"Microsoft YaHei",sans-serif;background:#f6f6f0;color:#1f3833;margin:0;padding:16px}main{max-width:680px;margin:auto}h1{font-size:22px}p{color:#60746c;line-height:1.65}.note{background:#fff7e7;border:1px solid #ead9b3;border-radius:12px;padding:12px;color:#725329;font-size:14px;margin:12px 0}.card{background:#fff;border:1px solid #dce3db;border-radius:15px;margin:10px 0;padding:14px}.en{font-size:20px;font-weight:700}.zh{color:#60746c;margin-top:3px}.sentence{font-size:14px;color:#475c54;margin-top:8px}audio{display:block;width:100%;margin-top:12px;height:42px}a{display:inline-block;margin-top:9px;color:#145a4b;font-size:13px}.status{font-size:12px;color:#60746c;margin-top:7px}.ok{color:#236a45}.bad{color:#9b3d24}
+</style>
+</head>
+<body><main>
+<h1>衣词记 · 红米 Edge 原生音频测试</h1>
+<p>本页不使用脚本调用播放。请直接点击每一行音频控件左侧的三角播放键。</p>
+<div class="note"><b>重要：</b>不要点击网页按钮播放，也不要自动播放。请点击音频条里面的三角按钮；这是红米 Edge 允许的用户主动播放方式。</div>
+<section id="list"></section>
+<p>如果音频条没有声音，请再点“直接打开音频”。</p>
+</main>
+<script>
+const words=[['shirt','衬衫','This is a shirt.'],['dress','连衣裙','I like this dress.'],['pants','长裤','These pants are black.'],['color','颜色','What color?'],['size','尺码','What size?'],['price','价格','What is the price?'],['black','黑色','It is black.'],['white','白色','It is white.'],['sample','样衣','Please send a sample.'],['jacket','夹克','This is a jacket.']];
+const list=document.querySelector('#list');
+for(const [en,zh,sentence] of words){
+ const card=document.createElement('div');card.className='card';
+ const title=document.createElement('div');title.className='en';title.textContent=en;
+ const meaning=document.createElement('div');meaning.className='zh';meaning.textContent=zh;
+ const example=document.createElement('div');example.className='sentence';example.textContent=sentence;
+ const audio=document.createElement('audio');audio.controls=true;audio.preload='metadata';audio.playsInline=true;audio.src='redmi-test-audio/'+en+'.wav';
+ const link=document.createElement('a');link.href=audio.src;link.target='_blank';link.rel='noopener';link.textContent='直接打开音频';
+ const status=document.createElement('div');status.className='status';status.textContent='请点击音频条左侧三角键';
+ audio.addEventListener('loadedmetadata',()=>{status.textContent='音频已加载；请点击音频条播放。';status.className='status ok'});
+ audio.addEventListener('play',()=>{status.textContent='正在播放';status.className='status ok'});
+ audio.addEventListener('ended',()=>{status.textContent='播放完成';status.className='status ok'});
+ audio.addEventListener('error',()=>{status.textContent='音频无法加载，请点“直接打开音频”';status.className='status bad'});
+ card.append(title,meaning,example,audio,link,status);list.append(card);
+}
+</script>
+</body></html>
