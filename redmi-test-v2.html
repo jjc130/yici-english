@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>衣词记 · 红米原生音频测试</title>
+<style>
+body{font-family:system-ui,"Microsoft YaHei",sans-serif;background:#f6f6f0;color:#1f3833;margin:0;padding:16px}main{max-width:680px;margin:auto}h1{font-size:22px}p{color:#60746c;line-height:1.65}.note{background:#fff7e7;border:1px solid #ead9b3;border-radius:12px;padding:12px;color:#725329;font-size:14px;margin:12px 0}.card{background:#fff;border:1px solid #dce3db;border-radius:15px;margin:10px 0;padding:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.en{font-size:20px;font-weight:700}.zh{color:#60746c;margin-top:3px}.sentence{font-size:14px;color:#475c54;margin-top:8px}audio{display:block;width:100%;margin-top:12px;height:42px}a{display:inline-block;margin-top:8px;color:#145a4b;font-size:13px}button{border:0;border-radius:9px;background:#145a4b;color:#fff;padding:10px 13px;font-size:14px}.status{font-size:12px;color:#60746c;margin-top:7px}.ok{color:#236a45}.bad{color:#9b3d24}
+</style>
+</head>
+<body><main>
+<h1>衣词记 · 红米 Edge 原生音频测试</h1>
+<p>这版不使用网页文字转语音，改用手机浏览器自带的音频播放器。请优先点击每一行音频条中间的播放键。</p>
+<div class="note"><b>测试顺序：</b>先点第一行音频条的播放键；如果仍然无声，再点“直接打开音频”。如果直接打开也无声，请检查红米的媒体音量和静音状态。</div>
+<section id="list"></section>
+<p>如果音频条显示“无法播放”，请把该提示文字告诉我。</p>
+</main>
+<script>
+const words=[['shirt','衬衫','This is a shirt.'],['dress','连衣裙','I like this dress.'],['pants','长裤','These pants are black.'],['color','颜色','What color?'],['size','尺码','What size?'],['price','价格','What is the price?'],['black','黑色','It is black.'],['white','白色','It is white.'],['sample','样衣','Please send a sample.'],['jacket','夹克','This is a jacket.']];
+const list=document.querySelector('#list');
+function addCard([en,zh,sentence]){
+ const card=document.createElement('div');card.className='card';
+ card.innerHTML='<div class="row"><div><div class="en"></div><div class="zh"></div></div><button type="button">重试</button></div><div class="sentence"></div><audio controls preload="auto" playsinline></audio><a target="_blank" rel="noopener">直接打开音频</a><div class="status">正在检查音频…</div>';
+ card.querySelector('.en').textContent=en;card.querySelector('.zh').textContent=zh;card.querySelector('.sentence').textContent=sentence;
+ const audio=card.querySelector('audio'),button=card.querySelector('button'),link=card.querySelector('a'),status=card.querySelector('.status');
+ const src='redmi-test-audio/'+en+'.wav';audio.src=src;link.href=src;
+ audio.addEventListener('loadedmetadata',()=>{status.textContent='音频已加载，可以点击音频条播放。';status.className='status ok'});
+ audio.addEventListener('canplay',()=>{status.textContent='可以播放';status.className='status ok'});
+ audio.addEventListener('play',()=>{status.textContent='正在播放';status.className='status ok'});
+ audio.addEventListener('ended',()=>{status.textContent='播放完成';status.className='status ok'});
+ audio.addEventListener('error',()=>{status.textContent='音频加载或格式不受支持，请点“直接打开音频”测试';status.className='status bad'});
+ button.onclick=()=>{audio.load();audio.play().catch(()=>{status.textContent='按钮播放被浏览器拦截，请使用音频条中间的播放键';status.className='status bad'})};
+ list.append(card);
+}
+words.forEach(addCard);
+</script>
+</body></html>
